@@ -1,0 +1,36 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Completed Works</h2>
+
+    {% if c_work %}
+        <div class="row">
+            {% for work in c_work %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow-sm border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">{{ work.booking.package.name }}</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title">{{ work.booking.user.Name }}</h6>
+                            <p class="card-text"><strong>Phone:</strong> {{ work.booking.user.phone_number }}</p>
+                            <p class="card-text"><strong>Address:</strong> {{ work.booking.user.Address }}</p>
+                            <p class="card-text"><strong>Service Date:</strong> {{ work.booking.service_date|date:"F j, Y" }}</p>
+                            <p class="card-text"><strong>Worker:</strong> {{ work.worker.Name }} ({{ work.worker.phone_number }})</p>
+                        </div>
+                        <div class="card-footer bg-light text-muted text-center">
+                            <span class="badge bg-success">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-warning text-center" role="alert">
+            No completed works found.
+        </div>
+    {% endif %}
+</div>
+{% endblock content %}

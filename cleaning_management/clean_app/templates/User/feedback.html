@@ -1,0 +1,90 @@
+{% extends "USER/header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Main Container -->
+<div class="container mt-5">
+    <div class="row">
+
+        <!-- Feedback Form -->
+        <div class="col-lg-5 mb-5">
+            <h1 class="display-4 font-weight-bold text-center mb-4" style="color: #1d1d1d; font-family: 'Poppins', sans-serif;">We Value Your Feedback</h1>
+            <div class="card p-4 shadow-sm rounded" style="background-color: #ffffff; border: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <form method="post" action="/feedback_view/">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <textarea id="feedback" name="feedback" class="form-control" rows="6" placeholder="Share your thoughts with us..." required style="border-radius: 8px; border: 1px solid #ddd; resize: none; box-shadow: inset 0 0 5px rgba(0,0,0,0.1); transition: border-color 0.3s, box-shadow 0.3s;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100" style="border-radius: 8px; padding: 14px; background-color: #007bff; border: 1px solid #007bff; color: white; transition: background-color 0.3s, border-color 0.3s;">Submit</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Previous Feedbacks -->
+        <div class="col-lg-7 mb-5">
+            <h1 class="text-center mb-4 " style="color: #343a40; font-family: 'Poppins', sans-serif; margin-top: 85px;">Previous Feedbacks</h1>
+            <div class="card p-4 shadow-sm rounded " style="background-color: #f7f0f0; border: none; box-shadow: 0 4px 8px rgba(49, 46, 46, 0.1);">
+                {% if data %}
+                    <table class="table table-striped table-bordered">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>User</th>
+                                <th>Date</th>
+                                <th>Feedback</th>
+                                <th>Reply</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for feedback in data %}
+                                <tr>
+                                    <td>{{ feedback.user.Name }}</td>
+                                    <td>{{ feedback.date|date:"F j, Y" }}</td>
+                                    <td>
+                                        {{ feedback.feedback|truncatewords:5 }} 
+                                       
+                                    </td>
+                                    
+
+                                    <td>
+                                        {% if feedback.reply %}
+                                            <div class="alert alert-light p-2 rounded" style="background-color: #f8f9fa; border-color: #ddd;">
+                                                {{ feedback.reply }}
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted">No reply</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="alert alert-light text-center rounded" style="background-color: #f8f9fa; border-color: #ddd;">No feedback available..!</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="col-12 mb-4">
+            <div class="position-relative">
+                {% for message in messages %}
+                    <div class="alert alert-secondary alert-dismissible fade show" role="alert" style="border-radius: 8px; background-color: #e9ecef; border: 1px solid #ced4da; position: relative; transition: opacity 0.5s;">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-info-circle me-2 fs-4 text-secondary"></i>
+                            <span>{{ message }}</span>
+                            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- JavaScript for auto-dismiss messages -->
+
+
+{% endblock content %}

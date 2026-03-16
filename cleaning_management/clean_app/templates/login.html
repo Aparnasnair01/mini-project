@@ -1,0 +1,126 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(120deg, #e3f2fd, #f1f8ff);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .hero {
+            text-align: center;
+            padding-top: 80px;
+            color: #0d6efd;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #555;
+            max-width: 600px;
+            margin: 10px auto 30px;
+        }
+
+        .login-card {
+            max-width: 400px;
+            margin: auto;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 15px 35px rgba(13,110,253,0.15);
+            border: none;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.1rem rgba(13,110,253,0.25);
+        }
+
+        .btn-login {
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #0d6efd, #4dabf7);
+            border: none;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(90deg, #0b5ed7, #339af0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Heading Section -->
+<div class="hero">
+    <h1>Login</h1>
+    <p>
+        Welcome back! Login to access your account, manage your bookings,
+        and enjoy our trusted cleaning services with ease and convenience.
+    </p>
+</div>
+
+<!-- Login Form -->
+<div class="card login-card p-4 bg-white">
+    <h4 class="text-center mb-4 fw-bold text-primary">Sign In to Your Account</h4>
+      {% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+    <form action="{% url 'login_action' %}" method="post">
+          {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Username</label>
+            <input type="text" class="form-control" name="username" placeholder="Enter your username">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Password</label>
+            <input type="password" class="form-control" name="password" placeholder="Enter your password">
+        </div>
+
+        <button class="btn btn-login w-100">Sign In</button>
+
+        <p class="text-center mt-3 mb-0">
+            Don't have an account?
+            <a href="{% url 'login_action' %}" class="text-decoration-none fw-semibold text-primary">Register</a>
+        </p>
+    </form>
+</div>
+
+</body>
+</html>
+<br>
+<br>
+
+
+
+
+{% endblock content %}

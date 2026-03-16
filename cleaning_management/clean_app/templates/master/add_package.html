@@ -1,0 +1,94 @@
+{% extends "Master/header.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10 col-sm-12">
+            <div class="card border-light shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Add New Cleaning Package</h4>
+                </div>
+                <div class="card-body">
+
+                    {% if messages %}
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        {% for message in messages %}
+                        {{ message }}
+                        {% endfor %}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'add_package' %}" novalidate class="needs-validation" onsubmit="return validateForm()">
+                        {% csrf_token %}
+
+                        <div class="form-group mt-3">
+                            <label for="name">Package Name:</label>
+                            <input type="text" id="name" name="name" class="form-control form-control-lg" placeholder="Enter package name" required>
+                            <div class="invalid-feedback">
+                                Please enter a valid package name (cannot be all digits).
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <label for="description">Description:</label>
+                            <textarea id="description" name="description" class="form-control form-control-lg" rows="5" placeholder="Enter package description" required></textarea>
+                            <div class="invalid-feedback">
+                                Please enter a valid description (cannot be all digits).
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <label for="price">Price:</label>
+                            <input type="text" id="price" name="price" class="form-control form-control-lg" placeholder="Enter package price" required pattern="^\d+(\.\d{1,2})?$" onkeypress="return isNumberKey(event)">
+                            <div class="invalid-feedback">
+                                Please enter a valid price (numbers only).
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg mt-4">Add Package</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validateForm() {
+        const name = document.getElementById('name').value;
+        const description = document.getElementById('description').value;
+        
+       
+        if (/^\d+$/.test(name)) {
+            alert("Package name cannot be all digits.");
+            return false;
+        }
+        if (/^\d+$/.test(description)) {
+            alert("Description cannot be all digits.");
+            return false;
+        }
+
+        
+        var form = document.querySelector('.needs-validation');
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+        return true;
+    }
+
+    function isNumberKey(evt) {
+        const charCode = (evt.which) ? evt.which : evt.keyCode;
+       
+        if (charCode !== 46 && charCode > 31 && (charCode < 48 || charCode > 57)) {
+            return false;
+        }
+        return true;
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "USER/header.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5 mb-4">
+    <div class="section-title text-start">
+        <h1 class="display-6 mb-4">MY BOOKINGS</h1>
+    </div>
+    <main>
+        <div class="card bg-dark text-white shadow">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-dark table-bordered table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Package</th>
+                                <th>Booking Date</th>
+                                <th>Service Date</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in data %}
+                            <tr>
+                                <td class="align-middle">
+                                    <h6 class="mb-0 text-white">{{ booking.package.name }}</h6>
+                                    {% if booking.status == "completed" %}
+                                       <small class="text-warning"> {{ booking.status }}</small>
+                                    {% endif %}
+                                    
+                                </td>
+                                <td class="align-middle"><small>{{ booking.booking_date|date:"F j, Y" }}</small></td>
+                                <td class="align-middle">{{ booking.service_date|date:"F j, Y" }}</td>
+                                <td class="align-middle">${{ booking.amount|floatformat:2 }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-danger"><b>No bookings found..!</b></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,97 @@
+{% extends "worker/header.html" %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10 col-sm-12">
+      <div class="section-title text-center mb-4">
+        <h1 class="display-4"><i class="bi bi-person"></i>Profile</h1>
+      </div>
+      <div class="card shadow-lg border-light rounded-3">
+        <div class="card-header text-center bg-info text-white mb-3">
+          <h4 class="mb-0">Update Profile</h4>
+        </div>
+        <div class="card-body">
+          {% if messages %}
+          <div class="alert-container">
+            {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <form action="{% url 'w_profile' %}" method="post" id="myform" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="hidden" value="{{ data.w_id }}" name="worker">
+                <div class="form-floating">
+                  <input type="text" id="name" class="form-control" name="Name" value="{{ data.Name }}"
+                    placeholder="Name" required title="Please enter a name">
+                  <label for="name">Name</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" id="phone" class="form-control" name="phone_number" value="{{ data.phone_number }}"
+                    placeholder="Phone Number">
+                  <label for="phone">Phone Number</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="email" id="email" class="form-control" name="Email" value="{{ data.Email }}"
+                    placeholder="E-mail" required>
+                  <label for="email">E-mail</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <textarea id="address" name="Address" class="form-control" placeholder="Address" rows="3"
+                    required>{{ data.Address }}</textarea>
+                  <label for="address">Address</label>
+                </div>
+              </div>
+            </div>
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-primary btn-lg">Update</button>
+            </div>
+          </form>
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  document.getElementById('myform').addEventListener('submit', function (event) {
+    const phoneInput = document.getElementById('phone').value;
+    const emailInput = document.getElementById('email').value;
+
+    
+    const phoneRegex = /^[6-9]\d{9}$/;
+    if (!phoneRegex.test(phoneInput)) {
+      alert('Phone number must be 10 digits and start with 6, 7, 8, or 9.');
+      event.preventDefault();
+      return;
+    }
+
+   
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailInput)) {
+      alert('Please enter a valid email address.');
+      event.preventDefault();
+      return;
+    }
+  });
+</script>
+
+{% endblock %}

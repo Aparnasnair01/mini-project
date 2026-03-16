@@ -1,0 +1,63 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary">Worker List</h2>
+    {% if messages %}
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {% for message in messages %}
+        {{ message }}
+        {% endfor %}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endif %}
+
+    {% if data %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>Name</th>
+                    <th>Phone Number</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td class="highlighted-worker">{{ i.Name }}</td>
+                    <td>{{ i.phone_number }}</td>
+                    <td>{{ i.Email }}</td>
+                    <td>{{ i.Address }}</td>
+                    <td>
+                        <a href="{% url 'delete_worker' %}?login_id={{ i.login_id }}" class="btn btn-danger btn-sm"
+                            role="button" aria-label="Delete"
+                            onclick="return confirm('Are you sure you want to delete this item?');">
+                            <i class="fa fa-trash" aria-hidden="true"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center text-danger">
+        <p>No workers found.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Inline CSS for highlighting -->
+<style>
+    .highlighted-worker {
+        background-color: #f0f8ff;
+        /* Light Alice Blue */
+        font-weight: bold;
+    }
+</style>
+
+{% endblock %}

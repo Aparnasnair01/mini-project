@@ -1,0 +1,88 @@
+{% extends 'user/header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="section-title text-center mt-5 mb-4">
+    <h1 class="display-4 font-weight-bold text-primary">Book Your Package</h1>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Package Details -->
+        <div class="col-md-6 mt-5">
+            <div class="card border-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{{data.name}}</h5>
+                    <p class="card-text text-muted">{{data.description}}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="col-md-6">
+            <div class="card border-light shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4>Book Your Package</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="{% url 'book_package' %}" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" name="c_id" value="{{ data.c_id }}">
+
+                        <div class="mb-3">
+                            <label for="packageName" class="form-label">Package Name</label>
+                            <input type="text" class="form-control" id="packageName" value="{{ data.name }}" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="serviceDate" class="form-label text-danger">Please select a service date</label>
+                            <input type="date" class="form-control" id="serviceDate" name="service_date" required>
+                            <div class="invalid-feedback">Please select a service date.</div>
+                        </div>
+                        
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function() {
+                                const today = new Date().toISOString().split('T')[0];
+                                document.getElementById('serviceDate').setAttribute('min', today);
+                            });
+                        </script>
+                        
+
+                        <!-- Amount and Submit Button initially hidden -->
+                        <div class="mb-3" id="amountContainer" style="display: none;">
+                            <label for="amount" class="form-label">Amount</label>
+                            <input type="number" class="form-control" id="amount" name="amount" readonly>
+                        </div>
+
+                        <button type="submit" id="submitButton" class="btn btn-primary btn-lg w-100" style="display: none;">Book Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var serviceDateInput = document.getElementById('serviceDate');
+        var amountContainer = document.getElementById('amountContainer');
+        var amountInput = document.getElementById('amount');
+        var submitButton = document.getElementById('submitButton');
+
+        serviceDateInput.addEventListener('change', function() {
+            if (serviceDateInput.value) {
+                var staticAmount = '{{ data.price }}'; 
+                
+                amountInput.value = staticAmount;
+                amountContainer.style.display = 'block';
+                submitButton.style.display = 'block';
+            } else {
+                amountContainer.style.display = 'none';
+                submitButton.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+{% endblock content %}
